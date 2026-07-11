@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Programming Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Dynamic Programming Visualizer</h1>
+            <p class="subtitle">Learn DP algorithms step-by-step with interactive animations</p>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="control-group">
+                <label for="algorithm-select">Algorithm:</label>
+                <select id="algorithm-select">
+                    <option value="lcs">Longest Common Subsequence (LCS)</option>
+                    <option value="mcm">Matrix Chain Multiplication</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="mode-select">Mode:</label>
+                <select id="mode-select">
+                    <option value="recursion">Recursion</option>
+                    <option value="memoization">Memoization (Top-Down)</option>
+                    <option value="tabulation">Tabulation (Bottom-Up)</option>
+                </select>
+            </div>
+
+            <div class="control-group" id="input-group">
+                <label for="input-value">Input:</label>
+                <input type="text" id="input-value" placeholder="e.g., AC,TAGC" value="ACT,RACE">
+                <button id="visualize-btn" class="btn-primary">Visualize</button>
+            </div>
+            <div class="input-help" id="input-help">
+                <p>Enter two strings separated by comma (e.g., ACT,RACE)</p>
+            </div>
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="playback-controls">
+            <div class="playback-buttons">
+                <button id="prev-btn" class="btn-control" title="Previous Step">⏮</button>
+                <button id="play-btn" class="btn-control btn-play" title="Play/Pause">▶</button>
+                <button id="next-btn" class="btn-control" title="Next Step">⏭</button>
+            </div>
+            <div class="speed-control">
+                <label for="speed-slider">Speed:</label>
+                <input type="range" id="speed-slider" min="200" max="2000" value="800" step="100">
+                <span id="speed-value">800ms</span>
+            </div>
+            <div class="step-indicator">
+                Step: <span id="current-step">0</span> / <span id="total-steps">0</span>
+            </div>
+        </div>
+
+        <!-- Main Visualization Area -->
+        <div class="main-content">
+            <!-- Code Panel -->
+            <div class="code-panel">
+                <h3>Code Execution</h3>
+                <pre><code id="code-display"></code></pre>
+            </div>
+
+            <!-- Visualization Panel -->
+            <div class="viz-panel">
+                <!-- Tree View -->
+                <div class="tree-view" id="tree-view">
+                    <div class="panel-header">
+                        <h3>Recursion Tree</h3>
+                        <div class="tree-controls">
+                            <button id="tree-zoom-out" title="Zoom out">−</button>
+                            <span id="tree-zoom-level">100%</span>
+                            <button id="tree-zoom-in" title="Zoom in">+</button>
+                        </div>
+                    </div>
+                    <div class="tree-scroll-area">
+                        <div class="tree-container" id="tree-container"></div>
+                    </div>
+                </div>
+
+                <!-- Table View -->
+                <div class="table-view" id="table-view">
+                    <h3>DP Table / Array</h3>
+                    <div class="table-container" id="table-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="info-panel">
+            <h3>Current Step Info</h3>
+            <div id="step-info"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
